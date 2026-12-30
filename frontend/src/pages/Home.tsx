@@ -25,35 +25,37 @@ const Home: React.FC = () => {
         fetchProducts();
     }, []);
 
-    if (loading) {
-        return (
-            <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
-                <CircularProgress />
-            </Box>
-        );
-    }
-
-    if (error) {
-        return (
-            <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
-                <Typography color="error">{error}</Typography>
-            </Box>
-        );
-    }
-
+    // Render the banner unconditionally at the top
     return (
-        <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
-            <Typography variant="h4" component="h1" gutterBottom>
-                Featured Products
-            </Typography>
-            <Grid container spacing={4}>
-                {products.map((product) => (
-                    <Grid item key={product.id} xs={12} sm={6} md={4}>
-                        <ProductCard product={product} />
+        <React.Fragment>
+            <Box sx={{ backgroundColor: 'red', color: 'white', py: 1, textAlign: 'center' }}>
+                hello
+            </Box>
+            {loading && (
+                <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
+                    <CircularProgress />
+                </Box>
+            )}
+            {error && (
+                <Box display="flex" justifyContent="center" alignItems="center" minHeight="80vh">
+                    <Typography color="error">{error}</Typography>
+                </Box>
+            )}
+            {!loading && !error && (
+                <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+                    <Typography variant="h4" component="h1" gutterBottom>
+                        Featured Products
+                    </Typography>
+                    <Grid container spacing={4}>
+                        {products.map((product) => (
+                            <Grid item key={product.id} xs={12} sm={6} md={4}>
+                                <ProductCard product={product} />
+                            </Grid>
+                        ))}
                     </Grid>
-                ))}
-            </Grid>
-        </Container>
+                </Container>
+            )}
+        </React.Fragment>
     );
 };
 
