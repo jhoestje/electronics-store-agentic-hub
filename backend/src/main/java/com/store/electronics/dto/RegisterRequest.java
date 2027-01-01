@@ -2,12 +2,14 @@ package com.store.electronics.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
     @NotBlank
     private String username;
     
     @NotBlank
+    @Size(min = 15, message = "Password must be at least 15 characters")
     private String password;
     
     @NotBlank

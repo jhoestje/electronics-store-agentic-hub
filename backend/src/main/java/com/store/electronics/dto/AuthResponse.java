@@ -5,13 +5,15 @@ import com.store.electronics.model.User;
 public class AuthResponse {
     private String token;
     private User user;
+    private String message;
 
     public AuthResponse() {
     }
 
-    public AuthResponse(String token, User user) {
+    public AuthResponse(String token, User user, String message) {
         this.token = token;
         this.user = user;
+        this.message = message;
     }
 
     public String getToken() {
@@ -30,6 +32,14 @@ public class AuthResponse {
         this.user = user;
     }
 
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
     public static AuthResponseBuilder builder() {
         return new AuthResponseBuilder();
     }
@@ -37,6 +47,7 @@ public class AuthResponse {
     public static class AuthResponseBuilder {
         private String token;
         private User user;
+        private String message;
 
         public AuthResponseBuilder token(String token) {
             this.token = token;
@@ -48,8 +59,13 @@ public class AuthResponse {
             return this;
         }
 
+        public AuthResponseBuilder message(String message) {
+            this.message = message;
+            return this;
+        }
+
         public AuthResponse build() {
-            return new AuthResponse(token, user);
+            return new AuthResponse(token, user, message);
         }
     }
 }

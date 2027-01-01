@@ -53,6 +53,7 @@ public class AuthService {
         return AuthResponse.builder()
                 .user(user)
                 .token("dummy-token") // We'll implement proper JWT later
+                .message("Congrats!! You Registered")
                 .build();
     }
 
