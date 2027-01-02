@@ -9,6 +9,7 @@ import Login from './pages/Login';
 import Cart from './pages/Cart';
 import Profile from './pages/Profile';
 import Dashboard from './pages/admin/Dashboard';
+import Register from './pages/Register';
 
 const theme = createTheme({
     palette: {
@@ -63,6 +64,10 @@ const AppContent: React.FC = () => {
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/login" element={<Login />} />
+                    <Route
+                        path="/register"
+                        element={<Register />}
+                    />
                     <Route
                         path="/cart"
                         element={
